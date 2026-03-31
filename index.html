@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zayab Ahmed | Portfolio</title>
+  <style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #0a0a0f;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(10, 10, 15, 0.95);
+    padding: 16px 40px;
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    border-bottom: 1px solid #222;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: #a78bfa; }
+
+  /* SECTIONS */
+  section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 100px 24px 60px;
+  }
+
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 80px;
+  }
+
+  /* HEADINGS */
+  h1 {
+    font-size: 52px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #a78bfa;
+    margin-bottom: 32px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #222;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #e0e0e0;
+    margin-bottom: 8px;
+  }
+
+  /* TYPING EFFECT */
+  .typing-text {
+    border-right: 3px solid #a78bfa;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 3s steps(30) 0.5s forwards,
+               blink 0.7s step-end infinite;
+    width: 0;
+  }
+
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent }
+  }
+
+  /* HERO SUBTITLE */
+  #hero p {
+    font-size: 20px;
+    color: #888;
+    margin-bottom: 32px;
+  }
+
+  /* LINKS ROW */
+  .links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .links a {
+    color: #a78bfa;
+    text-decoration: none;
+    border: 1px solid #a78bfa;
+    padding: 8px 20px;
+    border-radius: 24px;
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+
+  .links a:hover {
+    background: #a78bfa;
+    color: #0a0a0f;
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
+  }
+
+  /* SKILL BADGES */
+  .badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .badge {
+    background: #111118;
+    border: 1px solid #a78bfa44;
+    color: #a78bfa;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .badge:hover {
+    background: #a78bfa22;
+    border-color: #a78bfa;
+    box-shadow: 0 0 14px rgba(167, 139, 250, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .badge-label {
+    font-size: 13px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  /* CARDS */
+  .job, .edu {
+    background: #111118;
+    border: 1px solid #1e1e2e;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s;
+  }
+
+  .job:hover, .edu:hover {
+    border-color: #a78bfa;
+  }
+
+  /* PROJECT CARDS */
+  .project {
+    background: #111118;
+    border: 1px solid #1e1e2e;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #a78bfa, #6366f1);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .project:hover {
+    border-color: #a78bfa;
+    box-shadow: 0 0 30px rgba(167, 139, 250, 0.15);
+    transform: translateY(-4px);
+  }
+
+  .project:hover::before {
+    transform: scaleX(1);
+  }
+
+  /* FADE IN ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* LISTS */
+  ul { padding-left: 20px; }
+  ul li { margin-bottom: 6px; color: #aaa; }
+
+  /* CONTACT */
+  #contact a { color: #a78bfa; text-decoration: none; }
+  #contact a:hover { text-decoration: underline; }
+  #contact p { margin-bottom: 12px; }
+  /* HERO LAYOUT */
+  .hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+  }
+
+  .hero-text { flex: 1; }
+
+  /* PROFILE PHOTO */
+  .hero-photo {
+    flex-shrink: 0;
+  }
+
+  .hero-photo img {
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #a78bfa;
+    box-shadow: 0 0 30px rgba(167, 139, 250, 0.3);
+    transition: box-shadow 0.3s;
+  }
+
+  .hero-photo img:hover {
+    box-shadow: 0 0 50px rgba(167, 139, 250, 0.6);
+  }
+
+  /* MOBILE FRIENDLY */
+  @media (max-width: 768px) {
+    nav {
+      gap: 16px;
+      padding: 12px 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    h1 { font-size: 32px; }
+    h2 { font-size: 22px; }
+
+    .hero-content {
+      flex-direction: column-reverse;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-photo img {
+      width: 160px;
+      height: 160px;
+    }
+
+    .links {
+      justify-content: center;
+    }
+
+    section {
+      padding: 80px 16px 40px;
+    }
+
+    .badge-group {
+      justify-content: center;
+    }
+  }
+  /* PARTICLE CANVAS */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  section, nav { position: relative; z-index: 1; }
+  /* STATS */
+  #stats {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .stat-card {
+    background: #111118;
+    border: 1px solid #1e1e2e;
+    border-radius: 12px;
+    padding: 28px 16px;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+
+  .stat-card:hover { border-color: #a78bfa; }
+
+  .stat-card h3 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #a78bfa;
+    margin-bottom: 8px;
+  }
+
+  .stat-card p {
+    font-size: 13px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #a78bfa, #6366f1, transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -29px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #a78bfa;
+    border: 2px solid #0a0a0f;
+    box-shadow: 0 0 10px rgba(167, 139, 250, 0.6);
+  }
+
+  .timeline-content {
+    background: #111118;
+    border: 1px solid #1e1e2e;
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: border-color 0.3s;
+  }
+
+  .timeline-content:hover { border-color: #a78bfa; }
+
+  .timeline-date {
+    font-size: 12px;
+    color: #a78bfa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .timeline-company {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+    margin-top: 2px;
+  }
+  }
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #a78bfa, #6366f1, transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -29px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #a78bfa;
+    border: 2px solid #0a0a0f;
+    box-shadow: 0 0 10px rgba(167, 139, 250, 0.6);
+  }
+
+  .timeline-content {
+    background: #111118;
+    border: 1px solid #1e1e2e;
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: border-color 0.3s;
+  }
+
+  .timeline-content:hover { border-color: #a78bfa; }
+
+  .timeline-date {
+    font-size: 12px;
+    color: #a78bfa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .timeline-company {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+    margin-top: 2px;
+  }
+  /* CERTIFICATIONS */
+  .cert-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cert-card {
+    background: #111118;
+    border: 1px solid #1e1e2e;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s;
+  }
+
+  .cert-card:hover {
+    border-color: #a78bfa;
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.1);
+    transform: translateX(6px);
+  }
+
+  .cert-icon {
+    font-size: 28px;
+    width: 56px;
+    height: 56px;
+    background: #1a1a2e;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cert-info h3 {
+    font-size: 16px;
+    color: #e0e0e0;
+    margin-bottom: 4px;
+  }
+
+  .cert-info p {
+    font-size: 13px;
+    color: #666;
+  }
+
+  @media (max-width: 768px) {
+    .cert-card { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+    <nav>
+  <a href="#hero">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+  <!-- HERO SECTION -->
+  <section id="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Hi, I'm Zayab Ahmed</h1>
+      <p>AI & Data Science Student | Cloud & Presales | Business Development</p>
+      <div class="links">
+  <a href="mailto:ahmedzayab89@gmail.com">Email</a>
+  <a href="https://github.com/zayab" target="_blank">GitHub</a>
+  <a href="https://linkedin.com/in/zayab-ahmed" target="_blank">LinkedIn</a>
+  <a href="https://zayab.github.io/Portfolio" target="_blank">Portfolio</a>
+  <a href="resume.pdf" download>Download Resume</a>
+</div>
+    </div>
+    <div class="hero-photo">
+      <img src="photo.jpg" alt="Zayab Ahmed">
+    </div>
+  </div>
+</section>
+<section id="stats">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3 class="counter" data-target="7">0</h3>
+        <p>Internships & Roles</p>
+      </div>
+      <div class="stat-card">
+        <h3 class="counter" data-target="5">0</h3>
+        <p>Projects Built</p>
+      </div>
+      <div class="stat-card">
+        <h3 class="counter" data-target="4">0</h3>
+        <p>Certifications</p>
+      </div>
+      <div class="stat-card">
+        <h3 class="counter" data-target="10">0</h3>
+        <p>Events Organized</p>
+      </div>
+    </div>
+  </section>
+  <!-- ABOUT SECTION -->
+  <section id="about" class="fade-in">
+    <h2>About Me</h2>
+    <p>I'm an AI & Data Science undergraduate at Muffakham Jah College of Engineering & Technology, Hyderabad. I combine technical expertise with business and marketing skills — experienced in cloud solutions, presales, data analytics, and strategic partnerships. Currently interning as a Marketing Strategist at Brio Technology and actively seeking opportunities to grow in tech and business.</p>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="fade-in">
+    <h2>Skills</h2>
+
+    <p class="badge-label">Data & Analytics</p>
+    <div class="badge-group">
+      <span class="badge">Data Analysis</span>
+      <span class="badge">Cloud Architecture Basics</span>
+      <span class="badge">Stakeholder Communication</span>
+      <span class="badge">SQL</span>
+    </div>
+
+    <p class="badge-label">Tools & Technologies</p>
+    <div class="badge-group">
+      <span class="badge">Power BI</span>
+      <span class="badge">Tableau</span>
+      <span class="badge">AWS</span>
+      <span class="badge">EC2</span>
+      <span class="badge">Solution Selling</span>
+    </div>
+
+    <p class="badge-label">Programming & Web</p>
+    <div class="badge-group">
+      <span class="badge">Python</span>
+      <span class="badge">CSS</span>
+    </div>
+
+    <p class="badge-label">Core Skills</p>
+    <div class="badge-group">
+      <span class="badge">Communication</span>
+      <span class="badge">Leadership</span>
+      <span class="badge">Critical Thinking</span>
+      <span class="badge">Teamwork</span>
+      <span class="badge">Creativity</span>
+      <span class="badge">Adaptability</span>
+    </div>
+  </section>
+
+<section id="experience" class="fade-in">
+    <h2>Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">Present</span>
+          <h3>Marketing Strategist</h3>
+          <p class="timeline-company">Brio Technology</p>
+          <ul>
+            <li>Business development & client acquisition</li>
+            <li>Managed client relationships</li>
+            <li>Designed and executed sales strategies</li>
+            <li>Conducted market & competitor analysis</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">Brio Technology</span>
+          <h3>Cloud Solutions & Presales</h3>
+          <p class="timeline-company">Brio Technology</p>
+          <ul>
+            <li>Supported solution design and demos</li>
+            <li>Assisted in client requirement analysis</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2024</span>
+          <h3>Outreach Director</h3>
+          <p class="timeline-company">AWS Club MJCET</p>
+          <ul>
+            <li>Led partnerships & collaborations</li>
+            <li>Managed community engagement</li>
+            <li>Drove business development initiatives</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2023–24</span>
+          <h3>Associate Head of Marketing</h3>
+          <p class="timeline-company">IEEE SMC</p>
+          <ul>
+            <li>Developed social media strategies</li>
+            <li>Managed campaigns & content creation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2023</span>
+          <h3>Media Content Creator</h3>
+          <p class="timeline-company">ENOZI</p>
+          <ul>
+            <li>Executed social media campaigns</li>
+            <li>Created content based on client needs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">Remote</span>
+          <h3>Data Science Intern</h3>
+          <p class="timeline-company">CODSOFT</p>
+          <ul>
+            <li>Worked on real-world ML & data projects</li>
+            <li>Applied data analysis & visualization techniques</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2022</span>
+          <h3>Business Development</h3>
+          <p class="timeline-company">Ostello</p>
+          <ul>
+            <li>Identified clients & partnerships</li>
+            <li>Managed sales pipelines & closed deals</li>
+            <li>Conducted market research</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="fade-in">
+    <h2>Projects</h2>
+
+    <div class="project">
+      <h3>Hotel Management System</h3>
+      <p>Python-based booking, guest management, and reporting system.</p>
+    </div>
+
+    <div class="project">
+      <h3>Secure Space – Women Safety Web App</h3>
+      <p>Web app with safety features and emergency support integration.</p>
+    </div>
+
+    <div class="project">
+      <h3>Imagify – Text-to-Image ML Project</h3>
+      <p>Converts text into images using diffusion models.</p>
+    </div>
+
+    <div class="project">
+      <h3>YouTube Video Summarizer</h3>
+      <p>Extracts subtitles and summarizes video content using NLP.</p>
+    </div>
+
+    <div class="project">
+      <h3>Tic Tac Toe</h3>
+      <p>Text-based Python game with possible AI enhancements.</p>
+    </div>
+
+  </section>
+
+  <!-- CERTIFICATIONS SECTION -->
+
+ <section id="certifications" class="fade-in">
+    <h2>Certifications</h2>
+    <div class="cert-grid">
+
+      <div class="cert-card"> 
+        <div class="cert-info">
+          <h3>PwC Switzerland Power BI</h3>
+          <p>Forage Simulation — Built dashboards & analyzed HR data</p>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-info">
+          <h3>Accenture Data Analytics</h3>
+          <p>Forage Simulation — Cleaned & analyzed 7 datasets</p>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-info">
+          <h3>AWS Cloud Clubs ML Camper</h3>
+          <p>Machine Learning program by AWS Cloud Clubs</p>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-info">
+          <h3>Power BI Office Masters</h3>
+          <p>Advanced Power BI skills & dashboard creation</p>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-info">
+          <h3>Certified Digital Cloud Leader</h3>
+          <p>Cloud leadership & digital transformation</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION SECTION -->
+  <section id="education" class="fade-in">
+    <h2>Education</h2>
+
+    <div class="edu">
+      <h3>B.Tech – AI & Data Science (2021–2025)</h3>
+      <p>Muffakham Jah College of Engineering & Technology, Osmania University</p>
+      <p>CGPA: 7.5</p>
+    </div>
+
+    <div class="edu">
+      <h3>Intermediate (2019–2021)</h3>
+      <p>Shaheen Junior College — Score: 86.2%</p>
+    </div>
+
+    <div class="edu">
+      <h3>Schooling (2008–2018)</h3>
+      <p>International Indian School, Dammam — CGPA: 8.5</p>
+    </div>
+
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="fade-in">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:ahmedzayab89@gmail.com">ahmedzayab89@gmail.com</a></p>
+    <p>Phone: +91 9885551991</p>
+    <p>LinkedIn: <a href="https://linkedin.com/in/zayab-ahmed" target="_blank">linkedin.com/in/zayab-ahmed</a></p>
+    <p>GitHub: <a href="https://github.com/zayab" target="_blank">github.com/zayab</a></p>
+  </section>
+<script>
+  // Typing effect
+  const h1 = document.querySelector('h1');
+  h1.classList.add('typing-text');
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Animated counters
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target;
+        const target = parseInt(counter.getAttribute('data-target'));
+        let count = 0;
+        const step = Math.ceil(target / 40);
+        const interval = setInterval(() => {
+          count += step;
+          if (count >= target) {
+            counter.textContent = target + '+';
+            clearInterval(interval);
+          } else {
+            counter.textContent = count;
+          }
+        }, 40);
+        counterObserver.unobserve(counter);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+  // Particle background
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  const particles = Array.from({ length: 80 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5 + 0.5,
+    dx: (Math.random() - 0.5) * 0.4,
+    dy: (Math.random() - 0.5) * 0.4,
+    alpha: Math.random() * 0.5 + 0.1
+  }));
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(167, 139, 250, ${p.alpha})`;
+      ctx.fill();
+      p.x += p.dx;
+      p.y += p.dy;
+      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+    requestAnimationFrame(drawParticles);
+  }
+
+  drawParticles();
+</script>
+</body>
+</h
